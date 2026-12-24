@@ -1,0 +1,48 @@
+llm:
+  model: "deepseek-flash"
+  base_url: "https://api.deepseek.com/v1"
+  temperature: 0.2
+  max_tokens: 1536
+  thinking_mode: "disabled"
+  reasoning_effort: "low"
+  timeout_seconds: 90.0
+  max_retries: 8
+  concurrency: 8
+  enable_cache: true
+  cache_path: "results/llm_cache.sqlite"
+
+embedding:
+  backend: "fastembed"
+  model_name: "BAAI/bge-small-en-v1.5"
+  dim: 512
+
+architecture:
+  mode: "full"
+  num_agents: 6
+  max_subtasks: 3
+  max_decomp_depth: 2
+  top_k_memory: 5
+  similarity_threshold: 0.65
+  reasoning_redundancy_threshold: 0.85
+  task_redundancy_threshold: 0.80
+  message_passing_layers: 3
+  max_message_passing_iters: 5
+  convergence_eps: 1.0e-3
+
+enhancements:
+  enable_hierarchical_lca: true
+  enable_hypergraph_memory: true
+  enable_hypergraph_attention: true
+  enable_redundancy_gating: true
+  enable_code_self_verify: true
+
+ablations:
+  use_task_layer: true
+  use_reasoning_layer: true
+  use_memory_layer: true
+  use_message_passing: true
+  flat_architecture: false
+
+server:
+  host: "0.0.0.0"
+  port: 8000

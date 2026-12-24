@@ -1,0 +1,12 @@
+services:
+  d3mas-server:
+    build: .
+    container_name: d3mas-server
+    ports:
+      - "${D3MAS_PORT:-8000}:8000"
+    env_file:
+      - .env
+    volumes:
+      - ./results:/app/results
+      - ./data:/app/data
+    restart: unless-stopped

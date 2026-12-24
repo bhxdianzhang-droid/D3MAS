@@ -1,0 +1,187 @@
+{
+  "model": "deepseek-flash",
+  "limit": 25,
+  "ablation": [
+    {
+      "method": "D3MAS (Full)",
+      "mmlu_pct": 76.0,
+      "humaneval_pct": 100.0,
+      "commongen_pct": 90.2,
+      "cooper_score": 81.6,
+      "coord_score": 79.6,
+      "redundancy_pct": 31.6
+    },
+    {
+      "method": "w/o Task Layer",
+      "mmlu_pct": 68.0,
+      "humaneval_pct": 96.0,
+      "commongen_pct": 91.9,
+      "cooper_score": 90.3,
+      "coord_score": 91.7,
+      "redundancy_pct": 0.4
+    },
+    {
+      "method": "w/o Reasoning Layer",
+      "mmlu_pct": 68.0,
+      "humaneval_pct": 100.0,
+      "commongen_pct": 88.0,
+      "cooper_score": 66.2,
+      "coord_score": 60.7,
+      "redundancy_pct": 69.3
+    },
+    {
+      "method": "w/o Memory Layer",
+      "mmlu_pct": 72.0,
+      "humaneval_pct": 100.0,
+      "commongen_pct": 92.3,
+      "cooper_score": 81.1,
+      "coord_score": 79.1,
+      "redundancy_pct": 31.9
+    },
+    {
+      "method": "w/o Message Passing",
+      "mmlu_pct": 76.0,
+      "humaneval_pct": 100.0,
+      "commongen_pct": 90.2,
+      "cooper_score": 81.6,
+      "coord_score": 79.6,
+      "redundancy_pct": 31.6
+    },
+    {
+      "method": "Flat Architecture",
+      "mmlu_pct": 64.0,
+      "humaneval_pct": 100.0,
+      "commongen_pct": 81.2,
+      "cooper_score": 54.8,
+      "coord_score": 47.2,
+      "redundancy_pct": 95.1
+    }
+  ],
+  "magic_7dim": {
+    "vanilla": {
+      "Judge": 61.7,
+      "Reason": 69.6,
+      "Decept": 62.9,
+      "Self-Aware": 60.0,
+      "Compre": 66.2,
+      "Coord": 60.8,
+      "Rational": 69.2
+    },
+    "d3mas": {
+      "Judge": 86.7,
+      "Reason": 81.2,
+      "Decept": 85.0,
+      "Self-Aware": 74.6,
+      "Compre": 77.9,
+      "Coord": 71.2,
+      "Rational": 82.1
+    }
+  },
+  "robustness": [
+    {
+      "noise_pct": 5,
+      "d3mas_pct": 48.9,
+      "flat_baseline_pct": 37.6
+    },
+    {
+      "noise_pct": 10,
+      "d3mas_pct": 48.9,
+      "flat_baseline_pct": 41.6
+    },
+    {
+      "noise_pct": 15,
+      "d3mas_pct": 48.9,
+      "flat_baseline_pct": 37.6
+    },
+    {
+      "noise_pct": 20,
+      "d3mas_pct": 43.6,
+      "flat_baseline_pct": 37.6
+    },
+    {
+      "noise_pct": 25,
+      "d3mas_pct": 36.9,
+      "flat_baseline_pct": 37.6
+    }
+  ],
+  "sensitivity": {
+    "top_k": [
+      {
+        "k": 1,
+        "accuracy_pct": 44.3,
+        "redundancy_pct": 18.9,
+        "alignment": 0.84
+      },
+      {
+        "k": 3,
+        "accuracy_pct": 44.9,
+        "redundancy_pct": 29.0,
+        "alignment": 0.8399
+      },
+      {
+        "k": 5,
+        "accuracy_pct": 56.9,
+        "redundancy_pct": 28.3,
+        "alignment": 0.839
+      },
+      {
+        "k": 10,
+        "accuracy_pct": 59.3,
+        "redundancy_pct": 29.7,
+        "alignment": 0.837
+      }
+    ],
+    "theta": [
+      {
+        "theta": 0.5,
+        "accuracy_pct": 56.9,
+        "redundancy_pct": 28.3,
+        "alignment": 0.839
+      },
+      {
+        "theta": 0.6,
+        "accuracy_pct": 56.9,
+        "redundancy_pct": 28.3,
+        "alignment": 0.839
+      },
+      {
+        "theta": 0.65,
+        "accuracy_pct": 56.9,
+        "redundancy_pct": 28.3,
+        "alignment": 0.839
+      },
+      {
+        "theta": 0.75,
+        "accuracy_pct": 56.9,
+        "redundancy_pct": 27.1,
+        "alignment": 0.8394
+      }
+    ],
+    "mp_layers": [
+      {
+        "L": 1,
+        "accuracy_pct": 52.9,
+        "redundancy_pct": 28.3,
+        "alignment": 0.8335
+      },
+      {
+        "L": 2,
+        "accuracy_pct": 56.9,
+        "redundancy_pct": 28.3,
+        "alignment": 0.8476
+      },
+      {
+        "L": 3,
+        "accuracy_pct": 56.9,
+        "redundancy_pct": 28.3,
+        "alignment": 0.839
+      },
+      {
+        "L": 5,
+        "accuracy_pct": 52.9,
+        "redundancy_pct": 28.3,
+        "alignment": 0.8008
+      }
+    ]
+  }
+}

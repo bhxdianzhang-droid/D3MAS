@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D3MAS — Decompose, Deduce, and Distribute Multi-Agent Playground</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #131b31;
+      --border: #253358;
+      --text: #e6ecff;
+      --muted: #93a3c7;
+      --blue: #4f9cff;
+      --green: #38d39f;
+      --purple: #a78bfa;
+      --pink: #f472b6;
+      --amber: #fbbf24;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.5;
+    }
+    header {
+      padding: 18px 28px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      background: linear-gradient(90deg, #0f172a, #17203a);
+    }
+    header h1 { margin: 0; font-size: 20px; letter-spacing: 0.3px; }
+    .badge {
+      font-size: 12px; padding: 4px 10px; border-radius: 999px;
+      background: rgba(79,156,255,0.16); color: var(--blue); border: 1px solid rgba(79,156,255,0.35);
+    }
+    main { max-width: 1280px; margin: 22px auto; padding: 0 20px 48px; display: grid; gap: 18px; }
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; }
+    @media (max-width: 960px) { .grid-2 { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
+    textarea, select, input {
+      width: 100%; background: #0c1326; color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px 12px; font-size: 14px; font-family: inherit;
+    }
+    textarea { min-height: 92px; resize: vertical; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+    button {
+      background: var(--blue); color: #061022; border: none; border-radius: 8px;
+      padding: 10px 16px; font-weight: 700; cursor: pointer; font-size: 14px;
+    }
+    button.secondary { background: #1e2b4d; color: var(--text); border: 1px solid var(--border); }
+    button.preset { font-size: 12px; padding: 6px 10px; font-weight: 600; }
+    button:disabled { opacity: 0.55; cursor: wait; }
+    .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
+    .metric {
+      background: #0c1326; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px;
+    }
+    .metric .k { font-size: 11px; color: var(--muted); text-transform: uppercase; }
+    .metric .v { font-size: 20px; font-weight: 700; margin-top: 3px; }
+    svg#graphSvg {
+      width: 100%; height: 340px; background: #090e1c; border-radius: 10px; border: 1px solid var(--border);
+    }
+    .legend { display: flex; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 8px; flex-wrap: wrap; }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; }
+    pre {
+      background: #090e1c; border: 1px solid var(--border); border-radius: 8px;
+      padding: 12px; overflow-x: auto; white-space: pre-wrap; font-size: 13px; margin: 8px 0 0;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+    th, td { border-bottom: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+    th { color: var(--muted); font-weight: 600; }
+  </style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>D&sup3;MAS &middot; Decompose, Deduce, and Distribute Multi-Agent Framework</h1>
+    <div style="font-size:12px;color:var(--muted)">
+      AAMAS 2026 Official Framework &middot; Hierarchical 3-Layer Heterogeneous Graph &amp; Cross-Layer Consensus Hypergraph
+    </div>
+  </div>
+  <span class="badge" id="healthBadge">Checking server...</span>
+</header>
+
+<main>
+  <section class="card">
+    <div class="row" style="margin-top:0;margin-bottom:10px">
+      <span style="font-size:12px;color:var(--muted)">Presets:</span>
+      <button class="secondary preset" onclick="loadPreset('einstein')">Einstein Multi-Hop Example</button>
+      <button class="secondary preset" onclick="loadPreset('code')">HumanEval: Algorithmic Code</button>
+      <button class="secondary preset" onclick="loadPreset('commongen')">CommonGen: Constrained NLG</button>
+    </div>
+    <div class="grid-2">
+      <div>
+        <label for="queryInput">Query / Problem</label>
+        <textarea id="queryInput">In which university did Albert Einstein obtain his doctorate degree, in which city is that university located, and what is the approximate population of that city?</textarea>
+      </div>
+      <div>
+        <label for="factsInput">Optional Distributed Memory Facts (one per line)</label>
+        <textarea id="factsInput">Albert Einstein obtained his doctorate degree from the University of Zurich in 1905.
+The University of Zurich is located in the city of Zurich, Switzerland.
+Zurich has a municipal population of approximately 430,000 residents.
+Albert Einstein worked at the Swiss Patent Office in Bern between 1902 and 1909.
+Geneva is the second-most populous city in Switzerland with approximately 205,000 residents.</textarea>
+      </div>
+    </div>
+    <div class="row">
+      <div style="width:160px">
+        <label for="taskType">Task Type</label>
+        <select id="taskType">
+          <option value="multihop">multihop</option>
+          <option value="general">general</option>
+          <option value="mmlu">mmlu</option>
+          <option value="arc">arc</option>
+          <option value="humaneval">humaneval</option>
+          <option value="commongen">commongen</option>
+        </select>
+      </div>
+      <div style="width:180px">
+        <label for="modeSelect">Architecture Mode</label>
+        <select id="modeSelect">
+          <option value="full">D3MAS (Full)</option>
+          <option value="base">D3MAS (Base)</option>
+        </select>
+      </div>
+      <div style="margin-top:18px;display:flex;gap:10px">
+        <button id="solveBtn" onclick="runSolve()">Run D&sup3;MAS Solve</button>
+        <button id="compareBtn" class="secondary" onclick="runCompare()">Compare vs Baselines</button>
+      </div>
+      <span id="statusText" style="font-size:13px;color:var(--amber);margin-top:18px"></span>
+    </div>
+  </section>
+
+  <section class="grid-2">
+    <div class="card">
+      <h3 style="margin:0 0 8px;font-size:15px">Unified 3-Layer Heterogeneous &amp; Hypergraph Topology</h3>
+      <svg id="graphSvg" viewBox="0 0 700 340"></svg>
+      <div class="legend">
+        <span><span class="dot" style="background:var(--blue)"></span>Layer 0: Decompose (Task)</span>
+        <span><span class="dot" style="background:var(--green)"></span>Layer 1: Deduce (Reason)</span>
+        <span><span class="dot" style="background:var(--purple)"></span>Layer 2: Distribute (Memory/LCA)</span>
+        <span><span class="dot" style="background:var(--pink)"></span>e_depend Reuse / Hyperedge</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 8px;font-size:15px">Final Synthesized Answer &amp; Telemetry</h3>
+      <div class="metrics">
+        <div class="metric"><div class="k">Total Redundancy</div><div class="v" id="mRed">-</div></div>
+        <div class="metric"><div class="k">Total Tokens</div><div class="v" id="mTok">-</div></div>
+        <div class="metric"><div class="k">MP Alignment</div><div class="v" id="mAlign">-</div></div>
+        <div class="metric"><div class="k">HyperMem Ops</div><div class="v" id="mHg">-</div></div>
+      </div>
+      <pre id="answerBox">Run a query to inspect D3MAS synthesis and multi-agent reasoning trace.</pre>
+    </div>
+  </section>
+
+  <section class="card" id="compareSection" style="display:none">
+    <h3 style="margin:0 0 8px;font-size:15px">Side-by-Side Comparison: D&sup3;MAS vs Baselines</h3>
+    <div id="compareSummary" style="font-size:13px;color:var(--green);margin-bottom:8px"></div>
+    <table>
+      <thead>
+        <tr>
+          <th>Method</th>
+          <th>Total Redundancy (%)</th>
+          <th>Mem / Reason / Task (%)</th>
+          <th>Total Tokens</th>
+          <th>Final Answer Preview</th>
+        </tr>
+      </thead>
+      <tbody id="compareBody"></tbody>
+    </table>
+  </section>
+</main>
+
+<script>
+const PRESETS = {
+  einstein: {
+    task: "multihop",
+    query: "In which university did Albert Einstein obtain his doctorate degree, in which city is that university located, and what is the approximate population of that city?",
+    facts: "Albert Einstein obtained his doctorate degree from the University of Zurich in 1905.\nThe University of Zurich is located in the city of Zurich, Switzerland.\nZurich has a municipal population of approximately 430,000 residents.\nAlbert Einstein worked at the Swiss Patent Office in Bern between 1902 and 1909.\nGeneva is the second-most populous city in Switzerland with approximately 205,000 residents."
+  },
+  code: {
+    task: "humaneval",
+    query: "Write a Python function `longest_palindromic_subseq_len(s: str) -> int` that returns the length of the longest palindromic subsequence of `s` in O(n^2) time and O(n) space.",
+    facts: ""
+  },
+  commongen: {
+    task: "commongen",
+    query: "Write ONE concise, natural, realistic, and grammatically correct English sentence that uses ALL of the following concepts: astronomer, galaxy, lens, observatory, telescope.",
+    facts: ""
+  }
+};
+
+function loadPreset(key) {
+  const p = PRESETS[key];
+  document.getElementById("taskType").value = p.task;
+  document.getElementById("queryInput").value = p.query;
+  document.getElementById("factsInput").value = p.facts;
+}
+
+async function checkHealth() {
+  try {
+    const res = await fetch("/api/health");
+    const d = await res.json();
+    document.getElementById("healthBadge").textContent = `${d.model} · d=${d.embedding_dim} · ${d.embedding_backend}`;
+  } catch (e) {
+    document.getElementById("healthBadge").textContent = "Server offline";
+  }
+}
+
+function renderGraph(graph) {
+  const svg = document.getElementById("graphSvg");
+  svg.innerHTML = "";
+  if (!graph || !graph.nodes || !graph.nodes.length) return;
+  const layers = {0: [], 1: [], 2: []};
+  for (const n of graph.nodes) (layers[n.layer] || layers[2]).push(n);
+  const yMap = {0: 60, 1: 170, 2: 280};
+  const colorMap = {task: "#4f9cff", reason: "#38d39f", memory: "#a78bfa"};
+  const pos = {};
+  for (const lvl of [0, 1, 2]) {
+    const arr = layers[lvl].slice(0, 10);
+    const step = 640 / Math.max(1, arr.length);
+    arr.forEach((n, i) => {
+      pos[n.id] = {x: 40 + step * (i + 0.5), y: yMap[lvl], node: n};
+    });
+  }
+  const ns = "http://www.w3.org/2000/svg";
+  for (const e of (graph.edges || [])) {
+    if (!pos[e.src] || !pos[e.dst]) continue;
+    const line = document.createElementNS(ns, "line");
+    line.setAttribute("x1", pos[e.src].x); line.setAttribute("y1", pos[e.src].y);
+    line.setAttribute("x2", pos[e.dst].x); line.setAttribute("y2", pos[e.dst].y);
+    line.setAttribute("stroke", e.type === "e_depend" ? "#f472b6" : "#3b4f7d");
+    line.setAttribute("stroke-width", e.type === "e_depend" ? "2.4" : "1.2");
+    line.setAttribute("stroke-opacity", "0.8");
+    svg.appendChild(line);
+  }
+  for (const id of Object.keys(pos)) {
+    const {x, y, node} = pos[id];
+    const c = document.createElementNS(ns, "circle");
+    c.setAttribute("cx", x); c.setAttribute("cy", y);
+    c.setAttribute("r", node.id === "task_root" ? 15 : 11);
+    c.setAttribute("fill", colorMap[node.type] || "#93a3c7");
+    svg.appendChild(c);
+    const t = document.createElementNS(ns, "text");
+    t.setAttribute("x", x); t.setAttribute("y", y + 25);
+    t.setAttribute("text-anchor", "middle");
+    t.setAttribute("fill", "#cbd5f5");
+    t.setAttribute("font-size", "10");
+    t.textContent = node.id.replace("mem_agg_", "LCA_").slice(0, 14);
+    svg.appendChild(t);
+  }
+}
+
+function getPayload() {
+  const factsRaw = document.getElementById("factsInput").value.trim();
+  const memory_facts = factsRaw ? factsRaw.split("\n").map(s => s.trim()).filter(Boolean) : null;
+  return {
+    query: document.getElementById("queryInput").value.trim(),
+    task_type: document.getElementById("taskType").value,
+    mode: document.getElementById("modeSelect").value,
+    memory_facts
+  };
+}
+
+async function runSolve() {
+  const btn = document.getElementById("solveBtn");
+  const st = document.getElementById("statusText");
+  btn.disabled = true; st.textContent = "Running D3MAS hierarchical reasoning...";
+  try {
+    const res = await fetch("/api/solve", {
+      method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(getPayload())
+    });
+    const d = await res.json();
+    if (!res.ok) throw new Error(d.detail || "Solve failed");
+    document.getElementById("mRed").textContent = `${d.redundancy.total_redundancy_pct}%`;
+    document.getElementById("mTok").textContent = d.usage.total_tokens;
+    document.getElementById("mAlign").textContent = d.message_passing.cross_layer_alignment;
+    const hg = d.hypergraph_memory_stats || {};
+    document.getElementById("mHg").textContent = `R:${hg.registers||0} C:${hg.consolidations||0} S:${hg.syntheses||0}`;
+    document.getElementById("answerBox").textContent =
+      `FINAL ANSWER:\n${d.final_answer}\n\n--- SUB-TASKS (${d.subtasks.length}) ---\n` +
+      d.subtasks.map(s => `• ${s.node_id} [${s.assigned_agent_id}]: ${s.title} (deps: ${s.depends_on.join(",") || "none"})`).join("\n") +
+      `\n\n--- REASONING STEPS ---\n` +
+      d.reasoning_steps.map(r => `• ${r.node_id} [${r.agent_id}] reused=${r.reused_from.join(",")||"none"}: ${r.conclusion}`).join("\n");
+    renderGraph(d.graph);
+    st.textContent = `Done (${d.method}, ${d.usage.api_calls} LLM calls).`;
+  } catch (e) {
+    st.textContent = `Error: ${e.message}`;
+  } finally { btn.disabled = false; }
+}
+
+async function runCompare() {
+  const btn = document.getElementById("compareBtn");
+  const st = document.getElementById("statusText");
+  btn.disabled = true; st.textContent = "Running D3MAS vs Baselines in parallel...";
+  try {
+    const p = getPayload();
+    const res = await fetch("/api/compare", {
+      method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({query: p.query, task_type: p.task_type, memory_facts: p.memory_facts})
+    });
+    const d = await res.json();
+    if (!res.ok) throw new Error(d.detail || "Compare failed");
+    const ours = d.d3mas;
+    renderGraph(ours.graph);
+    document.getElementById("compareSection").style.display = "block";
+    document.getElementById("compareSummary").textContent =
+      `D3MAS Redundancy: ${d.summary.d3mas_redundancy_pct}% vs Avg Multi-Agent Baseline: ${d.summary.avg_baseline_redundancy_pct}% -> Redundancy Reduction: ${d.summary.redundancy_reduction_pct}%`;
+    const rows = [ours, ...d.baselines];
+    document.getElementById("compareBody").innerHTML = rows.map(r => `
+      <tr style="${r.method.startsWith('D3MAS') ? 'background:rgba(56,211,159,0.08);font-weight:600' : ''}">
+        <td>${r.method}</td>
+        <td>${r.redundancy.total_redundancy_pct}%</td>
+        <td>${r.redundancy.memory_redundancy_pct} / ${r.redundancy.reasoning_redundancy_pct} / ${r.redundancy.task_redundancy_pct}</td>
+        <td>${r.usage.total_tokens}</td>
+        <td>${(r.final_answer || "").replace(/</g, "&lt;").slice(0, 160)}</td>
+      </tr>
+    `).join("");
+    st.textContent = "Side-by-side comparison complete.";
+  } catch (e) {
+    st.textContent = `Error: ${e.message}`;
+  } finally { btn.disabled = false; }
+}
+
+checkHealth();
+</script>
+</body>
+</html>

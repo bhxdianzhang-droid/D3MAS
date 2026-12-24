@@ -1,0 +1,15 @@
+[Unit]
+Description=D3MAS Multi-Agent Coordination API Server
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/d3mas
+EnvironmentFile=/opt/d3mas/.env
+ExecStart=/opt/d3mas/.venv/bin/uvicorn d3mas.server.app:app --host 0.0.0.0 --port 8000 --workers 2
+Restart=always
+RestartSec=5
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

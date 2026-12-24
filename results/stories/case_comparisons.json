@@ -1,0 +1,376 @@
+[
+  {
+    "item_id": "mmlupro_engineering_11426",
+    "benchmark": "mmlu",
+    "query": "[MMLU-Pro | Category: Engineering]\nQuestion: A non-Newtonian power-law fluid is flowing in a tube which is heatedby steam condensing outside the tube. Calculate the outletbulk fluid temperature for laminar flow, given the followingdata. Rate of flow of fluid = 650lbm/hr Entering temperature of the fluid = 100°F Inside wall temperature = 200°F Density of fluid = \\rho = 65lbm/ft^3 Specific heat of fluid = C_p = 0.5 Btu/lbm°F Thermal conductivity of fluid = K = 0.7 Btu/hr°Fft Flow property constants: n' = 0.4 k = 80lbms^n-2 ft^-1 at 117.5°F k = 40lbms^n-2 ft^-1 atT_w= 200°F Internal diameter of tube = 1/12 ft. Length of tube = 7.4 ft.\n\nChoices:\nA. 128°F\nB. 138°F\nC. 125°F\nD. 150°F\nE. 137.5°F\nF. 132°F\nG. 145°F\nH. 140°F\nI. 135°F\nJ. 130°F",
+    "reference": "I",
+    "d3mas": {
+      "final_answer": "I",
+      "score": 1.0,
+      "correct": true,
+      "redundancy": {
+        "memory_redundancy_pct": 0.0,
+        "reasoning_redundancy_pct": 22.22,
+        "task_redundancy_pct": 0.0,
+        "total_redundancy_pct": 22.22,
+        "unique_memory_items": 4,
+        "multi_agent_memory_items": 0,
+        "reasoning_pairs_total": 3,
+        "reasoning_pairs_redundant": 2,
+        "task_pairs_total": 3,
+        "task_pairs_redundant": 0
+      },
+      "usage": {
+        "prompt_tokens": 5289,
+        "completion_tokens": 4852,
+        "reasoning_tokens": 0,
+        "total_tokens": 10141,
+        "api_calls": 5,
+        "cache_hits": 1,
+        "total_latency_ms": 34075.59
+      },
+      "subtasks": [
+        {
+          "node_id": "task_1",
+          "title": "Key Principles & Fact Extraction",
+          "depends_on": [],
+          "assigned_agent_id": "agent_verifier"
+        },
+        {
+          "node_id": "task_2",
+          "title": "Step-by-Step Deduction",
+          "depends_on": [
+            "task_1"
+          ],
+          "assigned_agent_id": "agent_math_logic"
+        },
+        {
+          "node_id": "task_3",
+          "title": "Consistency Verification",
+          "depends_on": [
+            "task_2"
+          ],
+          "assigned_agent_id": "agent_knowledge"
+        }
+      ],
+      "reasoning_steps": [
+        {
+          "node_id": "reason_1",
+          "agent_id": "agent_verifier",
+          "reused_from": [],
+          "skipped_via_gate": false,
+          "conclusion": "× 778.16 × 32.174 / 3600 = 0.7 × 25036/3600 = 4.868 ft·lbf/(s·°F·ft)... in mass units: K = 0.7 × 25036/3600 = 4.868 lbm·ft/(s³·°F) → K = 4.868 (lbm·ft)/(s³·°F)\n\n(V/D)^{n−1} = (V/D)^{−0.6}: V/D = 0.509/0.08333 = 6.11 s⁻¹ → 6.11^{−0.6} = e^{−0.6·1.810} = e^{−1.086} = 0.3376\n\nPr_g = (12518 × 80 / 4.868) × 0.3376 × 0.2872 × 1.136\n= (1,001,440/4.868) × 0.3376 × 0.3263\n= 205,720 × 0.1102 = 22,670\n\n**5. "
+        },
+        {
+          "node_id": "reason_2",
+          "agent_id": "agent_math_logic",
+          "reused_from": [
+            "reason_1"
+          ],
+          "skipped_via_gate": false,
+          "conclusion": "4.31\n- 1.86 × 4.31 = 8.02\n- (k_b/k_w)^{0.14} = (80/40)^{0.14} = 2^{0.14} = e^{0.14·0.693} = e^{0.0970} = 1.102\n- Nu = 8.02 × 1.102 = 8.84\n\nh = Nu·K/D = 8.84 × 0.7/0.08333 = 8.84 × 8.40 = 74.3 Btu/(hr·°F·ft²)\n\n**5. Outlet bulk temperature (constant wall temperature)**\nFor constant T_w, the bulk temperature follows:\n(T_w − T_out)/(T_w − T_in) = exp(−h·A_s/(ṁ·C_p))\n\n- A_s = πDL = π × 0.08333 × 7.4 = "
+        },
+        {
+          "node_id": "reason_3",
+          "agent_id": "agent_knowledge",
+          "reused_from": [
+            "reason_2"
+          ],
+          "skipped_via_gate": false,
+          "conclusion": "d Nu ≈ 8.8 as in the upstream branch, giving:\n\n- h = 8.84 × 8.40 = 74.3 Btu/(hr·°F·ft²)\n- hA_s/(ṁC_p) = 74.3 × 1.937/325 = 143.9/325 = 0.4428\n- T_out = 200 − 100·exp(−0.4428) = 200 − 100(0.6423) = 200 − 64.2 = **135.8°F ≈ 135–136°F**\n\nThe upstream branch's arithmetic (Nu ≈ 8.84, h ≈ 74.3, exponent 0.443) is internally consistent and reproduces the textbook result. The 22,670 Pr_g branch contains a"
+        }
+      ],
+      "mp_trace": {
+        "iterations_run": 3,
+        "converged": false,
+        "delta_history": [
+          0.33009,
+          0.2153,
+          0.16569
+        ],
+        "cross_layer_alignment": 0.8281
+      },
+      "hypergraph_memory_stats": {
+        "registers": 3,
+        "consolidations": 0,
+        "syntheses": 0,
+        "dedup_prevented": 0,
+        "num_events": 3
+      }
+    },
+    "baselines": {
+      "Zero-shot": {
+        "final_answer": "E",
+        "score": 0.0,
+        "correct": false,
+        "redundancy_pct": 0.0,
+        "total_tokens": 397
+      },
+      "MetaGPT": {
+        "final_answer": "F",
+        "score": 0.0,
+        "correct": false,
+        "redundancy_pct": 55.56,
+        "total_tokens": 7905
+      },
+      "AutoGen": {
+        "final_answer": "J",
+        "score": 0.0,
+        "correct": false,
+        "redundancy_pct": 50.0,
+        "total_tokens": 13877
+      },
+      "MACNET": {
+        "final_answer": "F",
+        "score": 0.0,
+        "correct": false,
+        "redundancy_pct": 44.44,
+        "total_tokens": 10050
+      }
+    }
+  },
+  {
+    "item_id": "commongen_val_806",
+    "benchmark": "commongen",
+    "query": "Write ONE short, natural, everyday English sentence (strictly 1 sentence, <= 20 words) that uses ALL of these concepts: hold, gun, shoot, flag, stand.\nRequirements: include every concept (exact word or natural inflection) in a realistic everyday scene matching standard concise caption style.",
+    "reference": "{\"concepts\": [\"hold\", \"gun\", \"shoot\", \"flag\", \"stand\"], \"targets\": [\"The man stands by a flag holds his gun and shoots.\", \"Under a flag, a person holds a gun and shoots while standing.\", \"A man standing near the flag hold a gun and shoot at the air\", \"Civl war reenactors stand together holding flags and shooting fake guns.\"], \"max_words\": 20}",
+    "d3mas": {
+      "final_answer": "At the range, she stands, holds the gun, shoots the target, and watches the flag drop.",
+      "score": 0.9298,
+      "correct": true,
+      "redundancy": {
+        "memory_redundancy_pct": 0.0,
+        "reasoning_redundancy_pct": 11.11,
+        "task_redundancy_pct": 0.0,
+        "total_redundancy_pct": 11.11,
+        "unique_memory_items": 4,
+        "multi_agent_memory_items": 0,
+        "reasoning_pairs_total": 3,
+        "reasoning_pairs_redundant": 1,
+        "task_pairs_total": 3,
+        "task_pairs_redundant": 0
+      },
+      "usage": {
+        "prompt_tokens": 2068,
+        "completion_tokens": 808,
+        "reasoning_tokens": 0,
+        "total_tokens": 2876,
+        "api_calls": 6,
+        "cache_hits": 0,
+        "total_latency_ms": 8738.48
+      },
+      "subtasks": [
+        {
+          "node_id": "task_1",
+          "title": "Identify everyday scenario",
+          "depends_on": [],
+          "assigned_agent_id": "agent_knowledge"
+        },
+        {
+          "node_id": "task_2",
+          "title": "Draft single sentence",
+          "depends_on": [
+            "task_1"
+          ],
+          "assigned_agent_id": "agent_linguist"
+        },
+        {
+          "node_id": "task_3",
+          "title": "Verify and polish",
+          "depends_on": [
+            "task_2"
+          ],
+          "assigned_agent_id": "agent_verifier"
+        }
+      ],
+      "reasoning_steps": [
+        {
+          "node_id": "reason_1",
+          "agent_id": "agent_knowledge",
+          "reused_from": [],
+          "skipped_via_gate": false,
+          "conclusion": "At the range, she stands, holds the gun, shoots at the target, and watches the flag drop."
+        },
+        {
+          "node_id": "reason_2",
+          "agent_id": "agent_linguist",
+          "reused_from": [
+            "reason_1"
+          ],
+          "skipped_via_gate": false,
+          "conclusion": "She stands at the range, holds the gun, shoots, and watches the flag drop."
+        },
+        {
+          "node_id": "reason_3",
+          "agent_id": "agent_verifier",
+          "reused_from": [
+            "reason_2",
+            "reason_1"
+          ],
+          "skipped_via_gate": false,
+          "conclusion": "At the range, she stands holding the gun, shoots at the target, and watches the flag drop."
+        }
+      ],
+      "mp_trace": {
+        "iterations_run": 3,
+        "converged": false,
+        "delta_history": [
+          0.32911,
+          0.20869,
+          0.15664
+        ],
+        "cross_layer_alignment": 0.858
+      },
+      "hypergraph_memory_stats": {
+        "registers": 1,
+        "consolidations": 2,
+        "syntheses": 0,
+        "dedup_prevented": 2,
+        "num_events": 3
+      }
+    },
+    "baselines": {
+      "Zero-shot": {
+        "final_answer": "He held the gun, shot the flag, and stood still.",
+        "score": 0.2832,
+        "correct": false,
+        "redundancy_pct": 0.0,
+        "total_tokens": 130
+      },
+      "MetaGPT": {
+        "final_answer": "He held the starting gun, ready to shoot as the flag waved and fans stood in the stands.",
+        "score": 0.3765,
+        "correct": false,
+        "redundancy_pct": 44.44,
+        "total_tokens": 829
+      },
+      "AutoGen": {
+        "final_answer": "He stood holding the gun and shot as the flag was raised at the ceremony.",
+        "score": 0.3614,
+        "correct": false,
+        "redundancy_pct": 66.67,
+        "total_tokens": 2462
+      },
+      "MACNET": {
+        "final_answer": "The guard held his gun, stood by the flag, and shot a warning.",
+        "score": 0.3177,
+        "correct": false,
+        "redundancy_pct": 44.44,
+        "total_tokens": 867
+      }
+    }
+  },
+  {
+    "item_id": "musique_2hop__27650_27628",
+    "benchmark": "multihop",
+    "query": "Who is the Vice-President of the body that began to increase their coverage of weaker debts?",
+    "reference": "Vitor Constâncio",
+    "d3mas": {
+      "final_answer": "Vitor Constâncio",
+      "score": 1.0,
+      "correct": true,
+      "redundancy": {
+        "memory_redundancy_pct": 0.0,
+        "reasoning_redundancy_pct": 0.0,
+        "task_redundancy_pct": 0.0,
+        "total_redundancy_pct": 0.0,
+        "unique_memory_items": 8,
+        "multi_agent_memory_items": 0,
+        "reasoning_pairs_total": 1,
+        "reasoning_pairs_redundant": 0,
+        "task_pairs_total": 1,
+        "task_pairs_redundant": 0
+      },
+      "usage": {
+        "prompt_tokens": 3732,
+        "completion_tokens": 915,
+        "reasoning_tokens": 0,
+        "total_tokens": 4647,
+        "api_calls": 4,
+        "cache_hits": 0,
+        "total_latency_ms": 10413.27
+      },
+      "subtasks": [
+        {
+          "node_id": "task_1",
+          "title": "Identify the body",
+          "depends_on": [],
+          "assigned_agent_id": "agent_verifier"
+        },
+        {
+          "node_id": "task_2",
+          "title": "Find the Vice-President",
+          "depends_on": [
+            "task_1"
+          ],
+          "assigned_agent_id": "agent_knowledge"
+        }
+      ],
+      "reasoning_steps": [
+        {
+          "node_id": "reason_1",
+          "agent_id": "agent_verifier",
+          "reused_from": [],
+          "skipped_via_gate": false,
+          "conclusion": "The body is most plausibly the European Central Bank (which increased its coverage/purchases of weaker eurozone sovereign debt); its Vice-President is Luis de Guindos (since 2018). However, the retrieved memory does not explicitly ground the 'coverage of weaker debts' phrase, so this identification is tentative."
+        },
+        {
+          "node_id": "reason_2",
+          "agent_id": "agent_knowledge",
+          "reused_from": [
+            "reason_1"
+          ],
+          "skipped_via_gate": false,
+          "conclusion": "Luis de Guindos is the Vice-President of the European Central Bank (since 2018), the body that increased its coverage/purchases of weaker eurozone sovereign debt."
+        }
+      ],
+      "mp_trace": {
+        "iterations_run": 3,
+        "converged": false,
+        "delta_history": [
+          0.24207,
+          0.17522,
+          0.14359
+        ],
+        "cross_layer_alignment": 0.8541
+      },
+      "hypergraph_memory_stats": {
+        "registers": 1,
+        "consolidations": 1,
+        "syntheses": 0,
+        "dedup_prevented": 1,
+        "num_events": 2
+      }
+    },
+    "baselines": {
+      "Zero-shot": {
+        "final_answer": "Mike Pence",
+        "score": 0.0,
+        "correct": false,
+        "redundancy_pct": 0.0,
+        "total_tokens": 925
+      },
+      "MetaGPT": {
+        "final_answer": "Mike Pence",
+        "score": 0.0,
+        "correct": false,
+        "redundancy_pct": 100.0,
+        "total_tokens": 5909
+      },
+      "AutoGen": {
+        "final_answer": "Mike Pence",
+        "score": 0.0,
+        "correct": false,
+        "redundancy_pct": 88.89,
+        "total_tokens": 13916
+      },
+      "MACNET": {
+        "final_answer": "Mike Pence",
+        "score": 0.0,
+        "correct": false,
+        "redundancy_pct": 100.0,
+        "total_tokens": 6776
+      }
+    }
+  }
+]

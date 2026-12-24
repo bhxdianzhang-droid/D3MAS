@@ -1,0 +1,454 @@
+{
+  "model": "deepseek-flash",
+  "thinking_mode": "disabled",
+  "reasoning_effort": "low",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "embedding_dim": 512,
+  "items_per_benchmark": {
+    "mmlu": 300,
+    "humaneval": 164,
+    "multihop": 300,
+    "commongen": 993
+  },
+  "total_items": 1757,
+  "benchmarks": [
+    "mmlu",
+    "humaneval",
+    "multihop",
+    "commongen"
+  ],
+  "results": [
+    {
+      "method": "Zero-shot",
+      "category": "Single-agent",
+      "benchmarks": {
+        "mmlu": {
+          "score_pct": 76.0,
+          "strict_acc_pct": 76.0,
+          "std_pct": 2.4,
+          "prompt_tokens": 99937,
+          "total_tokens": 159108,
+          "n": 300
+        },
+        "humaneval": {
+          "score_pct": 89.6,
+          "strict_acc_pct": 89.6,
+          "std_pct": 2.4,
+          "prompt_tokens": 33649,
+          "total_tokens": 65968,
+          "n": 164
+        },
+        "multihop": {
+          "score_pct": 65.6,
+          "strict_acc_pct": 62.0,
+          "std_pct": 2.7,
+          "prompt_tokens": 204184,
+          "total_tokens": 217327,
+          "n": 300
+        },
+        "commongen": {
+          "score_pct": 75.9,
+          "strict_acc_pct": 64.0,
+          "std_pct": 0.8,
+          "prompt_tokens": 108895,
+          "total_tokens": 126218,
+          "n": 993
+        }
+      },
+      "avg_score_pct": 76.8,
+      "redundancy": {
+        "memory_pct": 0.0,
+        "reasoning_pct": 0.0,
+        "task_pct": 0.0,
+        "total_pct": 0.0
+      },
+      "total_tokens": 568621,
+      "prompt_tokens": 446665,
+      "efficiency_gain_vs_metagpt_pct": 86.7
+    },
+    {
+      "method": "CoT",
+      "category": "Single-agent",
+      "benchmarks": {
+        "mmlu": {
+          "score_pct": 78.0,
+          "strict_acc_pct": 78.0,
+          "std_pct": 2.5,
+          "prompt_tokens": 98737,
+          "total_tokens": 318392,
+          "n": 300
+        },
+        "humaneval": {
+          "score_pct": 82.9,
+          "strict_acc_pct": 82.9,
+          "std_pct": 3.0,
+          "prompt_tokens": 32993,
+          "total_tokens": 117162,
+          "n": 164
+        },
+        "multihop": {
+          "score_pct": 72.0,
+          "strict_acc_pct": 69.7,
+          "std_pct": 2.4,
+          "prompt_tokens": 202984,
+          "total_tokens": 292067,
+          "n": 300
+        },
+        "commongen": {
+          "score_pct": 76.0,
+          "strict_acc_pct": 64.6,
+          "std_pct": 0.8,
+          "prompt_tokens": 104923,
+          "total_tokens": 126457,
+          "n": 993
+        }
+      },
+      "avg_score_pct": 77.2,
+      "redundancy": {
+        "memory_pct": 0.0,
+        "reasoning_pct": 0.0,
+        "task_pct": 0.0,
+        "total_pct": 0.0
+      },
+      "total_tokens": 854078,
+      "prompt_tokens": 439637,
+      "efficiency_gain_vs_metagpt_pct": 80.1
+    },
+    {
+      "method": "CoT-SC",
+      "category": "Single-agent",
+      "benchmarks": {
+        "mmlu": {
+          "score_pct": 77.7,
+          "strict_acc_pct": 77.7,
+          "std_pct": 2.5,
+          "prompt_tokens": 493685,
+          "total_tokens": 1565118,
+          "n": 300
+        },
+        "humaneval": {
+          "score_pct": 86.0,
+          "strict_acc_pct": 86.0,
+          "std_pct": 2.9,
+          "prompt_tokens": 164965,
+          "total_tokens": 502382,
+          "n": 164
+        },
+        "multihop": {
+          "score_pct": 71.2,
+          "strict_acc_pct": 69.0,
+          "std_pct": 2.4,
+          "prompt_tokens": 1014920,
+          "total_tokens": 1446261,
+          "n": 300
+        },
+        "commongen": {
+          "score_pct": 76.4,
+          "strict_acc_pct": 65.1,
+          "std_pct": 0.7,
+          "prompt_tokens": 524615,
+          "total_tokens": 622830,
+          "n": 993
+        }
+      },
+      "avg_score_pct": 77.8,
+      "redundancy": {
+        "memory_pct": 5.69,
+        "reasoning_pct": 31.13,
+        "task_pct": 33.33,
+        "total_pct": 70.16
+      },
+      "total_tokens": 4136591,
+      "prompt_tokens": 2198185,
+      "efficiency_gain_vs_metagpt_pct": 3.6
+    },
+    {
+      "method": "Reflexion",
+      "category": "Single-agent",
+      "benchmarks": {
+        "mmlu": {
+          "score_pct": 82.7,
+          "strict_acc_pct": 82.7,
+          "std_pct": 2.2,
+          "prompt_tokens": 785128,
+          "total_tokens": 1177784,
+          "n": 300
+        },
+        "humaneval": {
+          "score_pct": 88.4,
+          "strict_acc_pct": 88.4,
+          "std_pct": 2.6,
+          "prompt_tokens": 265259,
+          "total_tokens": 422090,
+          "n": 164
+        },
+        "multihop": {
+          "score_pct": 63.2,
+          "strict_acc_pct": 59.3,
+          "std_pct": 2.5,
+          "prompt_tokens": 656027,
+          "total_tokens": 855320,
+          "n": 300
+        },
+        "commongen": {
+          "score_pct": 83.5,
+          "strict_acc_pct": 78.2,
+          "std_pct": 0.7,
+          "prompt_tokens": 603524,
+          "total_tokens": 809201,
+          "n": 993
+        }
+      },
+      "avg_score_pct": 79.5,
+      "redundancy": {
+        "memory_pct": 5.69,
+        "reasoning_pct": 13.68,
+        "task_pct": 33.33,
+        "total_pct": 52.7
+      },
+      "total_tokens": 3264395,
+      "prompt_tokens": 2309938,
+      "efficiency_gain_vs_metagpt_pct": 23.9
+    },
+    {
+      "method": "Majority Voting",
+      "category": "Multi-agent (Flat)",
+      "benchmarks": {
+        "mmlu": {
+          "score_pct": 79.7,
+          "strict_acc_pct": 79.7,
+          "std_pct": 2.4,
+          "prompt_tokens": 396148,
+          "total_tokens": 1140731,
+          "n": 300
+        },
+        "humaneval": {
+          "score_pct": 90.9,
+          "strict_acc_pct": 90.9,
+          "std_pct": 2.4,
+          "prompt_tokens": 132628,
+          "total_tokens": 283102,
+          "n": 164
+        },
+        "multihop": {
+          "score_pct": 69.7,
+          "strict_acc_pct": 65.7,
+          "std_pct": 2.3,
+          "prompt_tokens": 813136,
+          "total_tokens": 1015597,
+          "n": 300
+        },
+        "commongen": {
+          "score_pct": 75.5,
+          "strict_acc_pct": 63.2,
+          "std_pct": 0.8,
+          "prompt_tokens": 423664,
+          "total_tokens": 494211,
+          "n": 993
+        }
+      },
+      "avg_score_pct": 79.0,
+      "redundancy": {
+        "memory_pct": 5.69,
+        "reasoning_pct": 31.48,
+        "task_pct": 33.32,
+        "total_pct": 70.5
+      },
+      "total_tokens": 2933641,
+      "prompt_tokens": 1765576,
+      "efficiency_gain_vs_metagpt_pct": 31.6
+    },
+    {
+      "method": "MetaGPT",
+      "category": "Multi-agent (Chain)",
+      "benchmarks": {
+        "mmlu": {
+          "score_pct": 85.3,
+          "strict_acc_pct": 85.3,
+          "std_pct": 2.1,
+          "prompt_tokens": 898346,
+          "total_tokens": 1381583,
+          "n": 300
+        },
+        "humaneval": {
+          "score_pct": 89.6,
+          "strict_acc_pct": 89.6,
+          "std_pct": 2.5,
+          "prompt_tokens": 466897,
+          "total_tokens": 712180,
+          "n": 164
+        },
+        "multihop": {
+          "score_pct": 74.5,
+          "strict_acc_pct": 71.3,
+          "std_pct": 2.4,
+          "prompt_tokens": 1005645,
+          "total_tokens": 1379291,
+          "n": 300
+        },
+        "commongen": {
+          "score_pct": 82.5,
+          "strict_acc_pct": 77.2,
+          "std_pct": 0.7,
+          "prompt_tokens": 641017,
+          "total_tokens": 817646,
+          "n": 993
+        }
+      },
+      "avg_score_pct": 83.0,
+      "redundancy": {
+        "memory_pct": 5.69,
+        "reasoning_pct": 18.18,
+        "task_pct": 33.33,
+        "total_pct": 57.2
+      },
+      "total_tokens": 4290700,
+      "prompt_tokens": 3011905,
+      "efficiency_gain_vs_metagpt_pct": 0.0
+    },
+    {
+      "method": "AutoGen",
+      "category": "Multi-agent (Debate)",
+      "benchmarks": {
+        "mmlu": {
+          "score_pct": 85.7,
+          "strict_acc_pct": 85.7,
+          "std_pct": 2.0,
+          "prompt_tokens": 2025990,
+          "total_tokens": 2636495,
+          "n": 300
+        },
+        "humaneval": {
+          "score_pct": 93.3,
+          "strict_acc_pct": 93.3,
+          "std_pct": 1.9,
+          "prompt_tokens": 1626934,
+          "total_tokens": 2256667,
+          "n": 164
+        },
+        "multihop": {
+          "score_pct": 71.7,
+          "strict_acc_pct": 68.3,
+          "std_pct": 2.4,
+          "prompt_tokens": 2061664,
+          "total_tokens": 2602783,
+          "n": 300
+        },
+        "commongen": {
+          "score_pct": 81.8,
+          "strict_acc_pct": 75.4,
+          "std_pct": 0.7,
+          "prompt_tokens": 1611052,
+          "total_tokens": 2099641,
+          "n": 993
+        }
+      },
+      "avg_score_pct": 83.1,
+      "redundancy": {
+        "memory_pct": 5.69,
+        "reasoning_pct": 28.29,
+        "task_pct": 33.33,
+        "total_pct": 67.32
+      },
+      "total_tokens": 9595586,
+      "prompt_tokens": 7325640,
+      "efficiency_gain_vs_metagpt_pct": -123.6
+    },
+    {
+      "method": "MACNET",
+      "category": "Multi-agent (DAG)",
+      "benchmarks": {
+        "mmlu": {
+          "score_pct": 85.7,
+          "strict_acc_pct": 85.7,
+          "std_pct": 2.0,
+          "prompt_tokens": 1410634,
+          "total_tokens": 2067932,
+          "n": 300
+        },
+        "humaneval": {
+          "score_pct": 92.7,
+          "strict_acc_pct": 92.7,
+          "std_pct": 2.0,
+          "prompt_tokens": 863945,
+          "total_tokens": 1338663,
+          "n": 164
+        },
+        "multihop": {
+          "score_pct": 73.8,
+          "strict_acc_pct": 70.7,
+          "std_pct": 2.4,
+          "prompt_tokens": 1090880,
+          "total_tokens": 1441538,
+          "n": 300
+        },
+        "commongen": {
+          "score_pct": 77.1,
+          "strict_acc_pct": 65.7,
+          "std_pct": 0.8,
+          "prompt_tokens": 681057,
+          "total_tokens": 944138,
+          "n": 993
+        }
+      },
+      "avg_score_pct": 82.3,
+      "redundancy": {
+        "memory_pct": 5.69,
+        "reasoning_pct": 15.56,
+        "task_pct": 33.33,
+        "total_pct": 54.58
+      },
+      "total_tokens": 5792271,
+      "prompt_tokens": 4046516,
+      "efficiency_gain_vs_metagpt_pct": -35.0
+    },
+    {
+      "method": "D3MAS",
+      "category": "D3MAS (Ours)",
+      "benchmarks": {
+        "mmlu": {
+          "score_pct": 83.0,
+          "strict_acc_pct": 83.0,
+          "std_pct": 2.2,
+          "prompt_tokens": 804018,
+          "total_tokens": 1291741,
+          "n": 300
+        },
+        "humaneval": {
+          "score_pct": 90.9,
+          "strict_acc_pct": 90.9,
+          "std_pct": 2.3,
+          "prompt_tokens": 603065,
+          "total_tokens": 965039,
+          "n": 164
+        },
+        "multihop": {
+          "score_pct": 75.0,
+          "strict_acc_pct": 71.7,
+          "std_pct": 2.2,
+          "prompt_tokens": 1077794,
+          "total_tokens": 1323115,
+          "n": 300
+        },
+        "commongen": {
+          "score_pct": 85.1,
+          "strict_acc_pct": 82.1,
+          "std_pct": 0.7,
+          "prompt_tokens": 1963075,
+          "total_tokens": 2692615,
+          "n": 993
+        }
+      },
+      "avg_score_pct": 83.5,
+      "redundancy": {
+        "memory_pct": 0.93,
+        "reasoning_pct": 18.11,
+        "task_pct": 5.11,
+        "total_pct": 24.16
+      },
+      "total_tokens": 6272510,
+      "prompt_tokens": 4447952,
+      "efficiency_gain_vs_metagpt_pct": -46.2
+    }
+  ]
+}
